@@ -45,12 +45,17 @@ The implementations of routing include two parts:<br>
 
 ## Request Routing
 
-In the last kind of the routing, we present a very simple web application with a single route. However, it is very unconvenient that an application just links with one route, actually we can bind more than one route to a single callback, and we can access them through keyword argurment by adding wildcards to URLs. Here is a simple example transformed from "Hello World":<br>
+In the last kind of the routing, we present a very simple web application with a single route. However, it is very unconvenient that an application just links with one route, actually we can bind more than one route to a single callback, and we can access them through keyword argurment by adding wildcards to URLs. <br>
+Here is a simple example transformed from "Hello World":<br>
 
-`from bottle import route, run
- @route('/')
- @route('/hello/<name>')
- def greet(name='Stranger'):
-     return template('Hello {{name}}, how are you?', 
- name=name)
-`
+```
+from bottle import route, run
+@route('/')
+@route('/hello/<name>')
+def greet(name='Stranger'):
+    return template('Hello {{name}}, how are you?', name=name)
+```
+<br>
+Routes that contain wildcards are called dynamic routes (as opposed to static routes) and match more than one URL at the same time. A simple wildcard consists of a name enclosed in angle brackets (e.g. <name>) and accepts one or more characters up to the next slash (/). 
+
+## HTTP REQUEST METHODS

@@ -37,7 +37,7 @@ Run this script, visit http://localhost:8080/hello and you will see “Hello Wor
 ## Overview
 When a program receives a request, it would look for the corresponding view function according to URL, and the function could generate a  page that should be sent to the client. And besides, each differnet URL corresponds to different view functions, so that a mapping relationship exsits between them. Routing is the function that handles this kind of mapping relationship.<br><br>
 
-In the example "Hello World", we link the /hello path to the hello() function, and the funtion returns the value of text "Hello World!", so when we run the code, a page that writes "Hello World" would show up.<br><br>
+In the example "Hello World", we link the /hello path to the hello() function, and the funtion returns the value of text "Hello World!", so when we run the code on localhost port 8080 and serve requests, a page that writes "Hello World" would show up.<br><br>
 
 The implementations of routing include two parts:<br>
 1. Generate URL mapping<br>
@@ -45,4 +45,12 @@ The implementations of routing include two parts:<br>
 
 ## Request Routing
 
-In the last kind of the routing, we present a very simple web application with a single route. As we memtioned above, 
+In the last kind of the routing, we present a very simple web application with a single route. However, it is very unconvenient that an application just links with one route, actually we can bind more than one route to a single callback, and we can access them through keyword argurment by adding wildcards to URLs. Here is a simple example transformed from "Hello World":<br>
+
+`from bottle import route, run
+ @route('/')
+ @route('/hello/<name>')
+ def greet(name='Stranger'):
+     return template('Hello {{name}}, how are you?', 
+ name=name)
+`
